@@ -120,11 +120,10 @@ resource "aws_lambda_function" "finops_agent" {
   environment {
     variables = {
       BEDROCK_MODEL_ID             = var.bedrock_model_id
-      DEEPSEEK_API_KEY             = var.deepseek_api_key
       SNS_TOPIC_ARN                = aws_sns_topic.finops_reports.arn
       SLACK_WEBHOOK_URL            = var.slack_webhook_url
       REPORT_S3_BUCKET             = aws_s3_bucket.reports.bucket
-      AWS_DEFAULT_REGION           = var.aws_region
+      AWS_REGION                   = var.aws_region
       MONTHLY_BUDGET_THRESHOLD_USD = tostring(var.monthly_budget_threshold_usd)
       ANOMALY_THRESHOLD_PERCENT    = tostring(var.anomaly_threshold_percent)
     }

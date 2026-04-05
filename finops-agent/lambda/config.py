@@ -5,8 +5,10 @@ This file is copied into the Lambda package by scripts/package.sh.
 import os
 import boto3
 
-CE_REGION      = "us-east-1"
-DEFAULT_REGION = os.environ.get("AWS_DEFAULT_REGION", "us-east-1")
+# Cost Explorer API endpoint - trying ap-south-1 per user request
+# Note: AWS Cost Explorer is typically a global service accessed via us-east-1
+CE_REGION      = "ap-south-1"
+DEFAULT_REGION = os.environ.get("AWS_REGION", "ap-south-1")
 
 BEDROCK_MODEL_ID             = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-pro-v1:0")
 SLACK_WEBHOOK_URL            = os.environ.get("SLACK_WEBHOOK_URL", "")

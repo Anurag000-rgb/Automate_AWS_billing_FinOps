@@ -39,7 +39,7 @@ DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 SNS_TOPIC_ARN    = os.environ.get("SNS_TOPIC_ARN", "")
 SLACK_WEBHOOK    = os.environ.get("SLACK_WEBHOOK_URL", "")
 S3_BUCKET        = os.environ.get("REPORT_S3_BUCKET", "")
-AWS_REGION       = os.environ.get("AWS_DEFAULT_REGION", "us-east-1")
+AWS_REGION       = os.environ.get("AWS_REGION", "ap-south-1")
 
 SYSTEM_PROMPT = """You are an expert AWS FinOps agent running an automated hourly report.
 Generate a comprehensive, concise cost report. Always use tools to fetch real data.
@@ -106,19 +106,9 @@ def lambda_handler(event: dict, context) -> dict:
     print(f"[FinOps Agent] Starting hourly report at {timestamp}")
 
     try:
-        # Choose model based on availability and cost
-        if DEEPSEEK_API_KEY:
-            print("Using DeepSeek v3.2 (lowest cost)")
-            model = OpenAIModel(
-                api_key=DEEPSEEK_API_KEY,
-                base_url="https://api.deepseek.com/v1",
-                model="deepseek-chat",
-                temperature=0.1,
-                max_tokens=4000
-            )
-        else:
-            print(f"Using Amazon Bedrock: {BEDROCK_MODEL_ID}")
-            model = BedrockModel(model_id=BEDROCK_MODEL_ID)
+        # Use Amazon Bedrock
+        print(f"Using Amazon Bedrock: {BEDROCK_MODEL_ID}")
+        model = BedrockModel(model_id=BEDROCK_MODEL_ID)
         
         agent = Agent(
             model=model,

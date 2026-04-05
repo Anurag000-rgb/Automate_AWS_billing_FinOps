@@ -4,9 +4,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# AWS region — Cost Explorer is always us-east-1
-CE_REGION = "us-east-1"
-DEFAULT_REGION = os.getenv("AWS_DEFAULT_REGION", "us-east-1")
+# AWS region — Cost Explorer trying ap-south-1 per user request
+CE_REGION = "ap-south-1"
+DEFAULT_REGION = os.getenv("AWS_DEFAULT_REGION", "ap-south-1")
 
 # Bedrock model for the agent
 BEDROCK_MODEL_ID = os.getenv(

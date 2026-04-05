@@ -23,7 +23,7 @@ cp -r "$ROOT_DIR/tools" "$LAMBDA_DIR/tools"
 
 # ── 2. Install Python dependencies into the layer ────────────────────────────
 echo "==> Installing Python dependencies into layer..."
-pip install \
+python3 -m pip install \
   --quiet \
   --target "$LAYER_DIR" \
   --platform manylinux2014_x86_64 \

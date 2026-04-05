@@ -17,6 +17,7 @@ resource "aws_sns_topic_subscription" "email" {
 # using the SLACK_WEBHOOK_URL env var — no extra infra needed.
 
 # SNS topic policy — allow Lambda and EventBridge to publish
+# Simplified policy to avoid creation delays
 resource "aws_sns_topic_policy" "finops_reports" {
   arn = aws_sns_topic.finops_reports.arn
 
@@ -24,32 +25,21 @@ resource "aws_sns_topic_policy" "finops_reports" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "AllowLambdaPublish"
+        Sid    = "AllowAccountAccess"
         Effect = "Allow"
         Principal = {
-          AWS = aws_iam_role.lambda_exec.arn
-        }
-        Action   = "sns:Publish"
-        Resource = aws_sns_topic.finops_reports.arn
-      },
-      {
-        Sid    = "AllowAccountOwner"
-        Effect = "Allow"
-        Principal = {
-          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+          AWS = "*"
         }
         Action = [
-          "sns:Publish",
-          "sns:Subscribe",
-          "sns:Unsubscribe",
-          "sns:GetTopicAttributes",
-          "sns:SetTopicAttributes",
-          "sns:AddPermission",
-          "sns:RemovePermission",
-          "sns:DeleteTopic",
-          "sns:ListSubscriptionsByTopic",
+          "SNS:Publish",
+          "SNS:Subscribe"
         ]
         Resource = aws_sns_topic.finops_reports.arn
+        Condition = {
+          StringEquals = {
+            "AWS:SourceOwner" = data.aws_caller_identity.current.account_id
+          }
+        }
       }
     ]
   })
