@@ -1,0 +1,37 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.backup
+**/terraform.tfvars
+**/tfplan
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.egg-info/
+**/dist/
+**/.eggs/
+
+# Environment
+**/.env
+**/*.pem
+**/*.key
+
+# IDE
+.vscode/
+.idea/
+**/*.swp
+**/*.swo
+
+# OS
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Build artifacts
+**/*.zip
+
+# Git
+.git/
