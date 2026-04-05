@@ -1,0 +1,29 @@
+aws_region   = "us-east-1"
+environment  = "prod"
+project_name = "finops-agent"
+
+# Required: email to receive hourly reports
+alert_email = "22anurag44@gmail.com"
+
+# Optional: Slack webhook for instant notifications
+slack_webhook_url = "https://hooks.slack.com/services/xxx/yyy/zzz"
+
+# Optional: DeepSeek API key for lowest-cost AI inference
+deepseek_api_key = "sk-..."  # Get from https://platform.deepseek.com/
+
+# Bedrock model (Nova Pro is cost-effective for agentic tasks)
+bedrock_model_id = "us.amazon.nova-pro-v1:0"
+
+# Budget & anomaly thresholds
+monthly_budget_threshold_usd = 1000
+anomaly_threshold_percent    = 20
+
+# Lambda config — agent needs time to call multiple APIs
+lambda_timeout_seconds = 600
+lambda_memory_mb       = 512
+
+# Report retention in S3
+report_retention_days = 90
+
+# Schedule — every hour
+schedule_expression = "rate(1 hour)"
